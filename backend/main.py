@@ -1,9 +1,23 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 from backend.github_api import fetch_issue_details
 from backend.gemini_api import generate_response, ResponseModel
 
 app = FastAPI()
+# Configure CORS
+origins = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=False,
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"]
+)
 
 class IssueDetails(BaseModel):
     url: str
