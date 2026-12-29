@@ -4,7 +4,9 @@ from google import genai
 from pydantic import BaseModel
 
 # Load environment variables
-load_dotenv()
+from pathlib import Path
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 # Set up the GenAI client with your API key
 api_key = os.getenv('GEMINI_API_KEY')
